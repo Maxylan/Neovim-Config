@@ -10,7 +10,9 @@ local M = {
         lualine = "ayu_mirage"
 	},
 	-- Default to predefined color-palette fallback, credit to user @radvil2
-	Colors = require("colors-fallback")
+	Colors = require("colors-fallback"),
+    -- Icons
+    Icons = require("icons")
 }
 
 -- Control background

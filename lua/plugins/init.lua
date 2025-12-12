@@ -3,7 +3,6 @@
 local M = {
     require("plugins.plenary"),
     require("plugins.neoconf"),
-    require("plugins.lsp-config"),
     require("plugins.luasnip"),
     require("plugins.cmp"),
     require("plugins.mason"),
@@ -14,6 +13,7 @@ local M = {
     require("plugins.which-key"),
     require("plugins.nvim-tree"),
     require("plugins.nvim-lsp-file-operations"),
+    require("plugins.workspace-diagnostics"),
 }
 
 return M

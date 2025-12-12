@@ -27,14 +27,14 @@ _G.Nm = require("functions")
 Nm.Global = require("globals")
 
 -- Require "UI" configuration.
-Nm.UI = Nm.Merge(require("ui"), { icons = require("icons") })
+Nm.UI = require("ui") 
 Nm.Editor = require("editor")
 local theme = require("themes." .. Nm.UI.Theme.name)
 
 -- Setup/Initialize "Lazy" Plugin Loader/Manager
 -- @source https://github.com/folke/lazy.nvim
 require("lazy").setup({
-		require("plugins"),
+	require("plugins"),
         theme
 	}, {
         checker = {
@@ -46,7 +46,7 @@ require("lazy").setup({
 
 -- Post-install
 
--- Adding "custom" tree-sitter parsers:
+-- TODO? Adding "custom" tree-sitter parsers:
 -- @see https://github.com/nvim-treesitter/nvim-treesitter/?tab=readme-ov-file#adding-parsers
 
 -- Actually set the colorscheme

@@ -12,6 +12,29 @@ G.Dump = function(...)
   print(vim.inspect(...))
 end
 
+-- Map a table
+G.Map = function(table, predicate)
+    local result = {}
+    for i, v in ipairs(table) do
+        result[i] = predicate(v, i)
+    end
+    return result
+end
+
+G.ListExclude = function(tbl, keys)
+    local result = {}
+
+    for i, value in ipairs(tbl) do
+        for _, key in ipairs(keys) do
+            if not string.find(value, key, 1, true) then
+                result[i] = value
+            end
+        end
+    end
+
+    return result
+end
+
 -- Merge tables..
 G.Merge = function(...)
     local args = {...}
@@ -24,11 +47,12 @@ G.Merge = function(...)
     for i = 2, #args - 2, 1 
     do
         local _current_table = args[i]
-        for prop, value in ipairs(current_table) do
+        for prop, value in ipairs(_current_table) do
             _product[prop] = value
         end
     end
 
+    G.Dump(_product)
     return _product
 end
 
@@ -63,7 +87,7 @@ G.Autocmd = function(group, pattern, callback)
 
 	return {
 	    opts = opts,
-	    Create = function(name) 
+	    Create = function(name)
 		    vim.api.nvim_create_autocmd(name or opts.name, opts)
 	    end,
 	}

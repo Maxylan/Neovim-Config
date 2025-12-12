@@ -40,8 +40,8 @@ T.setup = function()
     -- 'autocmd' overrides.
     -- @source https://github.com/bluz71/vim-moonfly-colors?tab=readme-ov-file#overriding-highlights 
     Nm.Autocmd(
-        "HighlightOverride", 
-        "moonfly", 
+        "HighlightOverride",
+        "moonfly",
         function()
             local disable = function(value) 
                 return { bg = value, ctermbg = value }

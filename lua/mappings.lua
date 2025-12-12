@@ -25,12 +25,16 @@ Wk.add({
     { "ök", vim.lsp.buf.code_action, desc = "Perform some Code Action (LSP)", mode = { "n", "v" } },
     { "<leader><C-k>", vim.lsp.buf.code_action, desc = "Perform some Code Action (LSP)", mode = "n" },
     { "öf", vim.lsp.buf.format, desc = "Format Code (LSP)", mode = { "n", "v" } },
-    -- { "<C-f>", vim.lsp.buf.format, desc = "Format Code (LSP)", mode = "i" },
+    { "<C-f>", vim.lsp.buf.format, desc = "Format Code (LSP)", mode = "i" },
     { "<leader><C-f>", vim.lsp.buf.format, desc = "Format Code (LSP)", mode = { "n", "v" } },
     { "Ö", vim.diagnostic.open_float, desc = "Open Diagnostic Float (LSP)", mode = { "n", "v" } },
     { "öö", vim.diagnostic.open_float, desc = "Open Diagnostic Float (LSP)", mode = { "n", "v" } },
     { "<leader><C-d>", vim.diagnostic.open_float, desc = "Open Diagnostic Float (LSP)", mode = "n" },
-    { "<Esc>", "<C-\\><C-n>", desc = "Exit Terminal Insert Mode (C-\\-C-N)", mode = "t" }
+    { "<Esc>", "<C-\\><C-n>", desc = "Exit Terminal Insert Mode (C-\\-C-N)", mode = "t" },
+    { "<C-Up>", function() vim.api.nvim_command(":resize +2") end, desc = "Resize horizontal +", mode = { "n", "v" } },
+    { "<C-Down>", function() vim.api.nvim_command(":resize -2") end, desc = "Resize horizontal -", mode = { "n", "v" } },
+    { "<C-Right>", function() vim.api.nvim_command(":vertical resize +2") end, desc = "Resize vertical +", mode = { "n", "v" } },
+    { "<C-Left>", function() vim.api.nvim_command(":vertical resize -2") end, desc = "Resize vertical -", mode = { "n", "v" } }
 })
 
 -- Git mappings with `g`..
@@ -40,7 +44,8 @@ Wk.add({
     group = "Git",
     { "<leader>gb", function() vim.cmd.Gitsigns("blame_line") end, desc = "Git blame to find the culprit (:Gitsigns)" },
     { "<leader>gl", function() vim.cmd.Gitsigns("toggle_current_line_blame") end, desc = "Toggle current line git blaming (:Gitsigns)" },
-    { "<leader>gd", function() vim.cmd.Gitsigns("diff_this") end, desc = "Git diff this file (:Gitsigns)" },
+    { "<leader>gw", function() vim.cmd.Gitsigns("toggle_word_diff") end, desc = "Toggle current line git diffing (:Gitsigns)" },
+    { "<leader>gd", function() vim.cmd.Gitsigns("diffthis") end, desc = "Git diff this file (:Gitsigns)" },
 })
 
 -- Goto-custom mappings with `g`..
