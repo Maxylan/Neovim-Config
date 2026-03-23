@@ -1,10 +1,15 @@
--- @Maxylan "neomax" 
+-- @Maxylan "neomax"
 -- Editor Configuration
+
+-- Clipboard
+vim.opt.clipboard = ""
 
 -- Linenumber and relative.
 vim.opt.nu = true
 vim.opt.relativenumber = true
 vim.opt.showbreak = "↪"
+vim.opt.linebreak = false
+vim.opt.list = false
 
 -- Indentation
 vim.opt.tabstop = 4
@@ -19,6 +24,7 @@ vim.opt.wrap = true
 
 -- Formatting
 vim.opt.formatoptions:append({ "mM" })
+vim.g.autoformat = false
 
 -- Backups/Undos
 vim.opt.swapfile = false
@@ -34,32 +40,16 @@ vim.opt.incsearch = true
 vim.opt.termguicolors = true
 
 -- UI
-vim.opt.showmode = true
+vim.opt.showmode = false
+vim.g.snacks_animate = false
 
 -- Scroll
 vim.opt.scrolloff = 8
 vim.opt.colorcolumn = "128"
 vim.opt.signcolumn = "yes"
 
--- Diagnostics
-vim.diagnostic.config({
-    underline = true,
-    virtual_text = false,
-    signs = {
-        text = {
-            [vim.diagnostic.severity.ERROR] = Nm.UI.Icons.Diagnostics.Error,
-            [vim.diagnostic.severity.WARN] = Nm.UI.Icons.Diagnostics.Warn,
-            [vim.diagnostic.severity.INFO] = Nm.UI.Icons.Diagnostics.Info,
-        },
-        numhl = {
-            [vim.diagnostic.severity.WARN] = 'WarningMsg',
-        },
-    }
-})
+-- LazyVim
+vim.g.lazyvim_picker = "auto"
 
---[[ vim.cmd [[
-    highlight DiagnosticError guifg="BrightRed"
-    highlight DiagnosticWarn guifg="Yellow"
-    highlight DiagnosticInfo guifg="Blue"
-]]--
-
+-- Copilot
+vim.o.completeopt = "menu,popup"

@@ -40,19 +40,16 @@ G.Merge = function(...)
     local args = {...}
     local _product = args[1]
 
-    if #args == 1 then 
+    if #args == 1 then
         return args[1]
     end
 
-    for i = 2, #args - 2, 1 
-    do
-        local _current_table = args[i]
-        for prop, value in ipairs(_current_table) do
+    for i = 2, #args do
+        for prop, value in pairs(args[i]) do
             _product[prop] = value
         end
     end
 
-    G.Dump(_product)
     return _product
 end
 

@@ -2,14 +2,15 @@
 local P = {
     {
         'L3MON4D3/LuaSnip',
-        version = "v2.*",
-        build = "make install_jsregexp",
-        config = function()
+        keys = function()
+            return {}
+        end,
+        opts = function()
             local ls = require("luasnip")
 
-            vim.keymap.set({"i"}, "<C-K>", ls.expand, {silent = true})
-            vim.keymap.set({"i", "s"}, "<C-L>", function() ls.jump(1) end, {silent = true})
-            vim.keymap.set({"i", "s"}, "<C-J>", function() ls.jump(-1) end, {silent = true})
+            vim.keymap.set({"i"}, "<C-K>", ls.expand, { silent = true })
+            vim.keymap.set({"i", "s"}, "<C-L>", function() ls.jump(1) end, { silent = true })
+            vim.keymap.set({"i", "s"}, "<C-J>", function() ls.jump(-1) end, { silent = true })
 
             vim.keymap.set({"i", "s"}, "<C-E>", function()
                 if ls.choice_active() then

@@ -3,21 +3,28 @@
 -- @wiki https://github.com/nvim-treesitter/nvim-treesitter/wiki/Installation
 local P = {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
-    --[[
+    enabled = false,
+    event = { "LazyFile", "VeryLazy" },
+    cmd = { "TSUpdate", "TSInstall", "TSLog", "TSUninstall" },
     build = function()
-        require("nvim-treesitter.install").update({ with_sync = true })()
+        local TS = require("nvim-treesitter")
+        if not TS.get_installed then
+            LazyVim.error("Please restart Neovim and run `:TSUpdate` to use the `nvim-treesitter` **main** branch.")
+            return
+        end
+        -- make sure we're using the latest treesitter util
+        package.loaded["lazyvim.util.treesitter"] = nil
+        LazyVim.treesitter.build(function()
+            TS.update(nil, { summary = true })
+        end)
     end,
-    ]]
 
     -- Treesitter Configuration
-    config = function ()
-        local configs = require("nvim-treesitter.configs")
+    opts = function ()
+        vim.wo.foldmethod = 'expr'
+        vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
-        -- vim.wo.foldmethod = 'expr'
-        -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-
-        configs.setup({
+        return {
             -- @see https://github.com/nvim-treesitter/nvim-treesitter/wiki/List-of-parsers
             ensure_installed = {
                 "c", "cpp", "c_sharp", "java", "scala", "regex", "bash", "lua",
@@ -40,8 +47,8 @@ local P = {
                     node_decremental = "grm",
                 },
             },
-        })
-    end,
+        }
+    end
 }
 
 return P
